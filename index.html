@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NaviViajes ✈️🎄 | Viajes navideños imposibles</title>
+  <meta name="description" content="Agencia navideña de viajes imposibles: planes para parejas, solteros y familias, con recorrido 3D, fotos, videos y álbum interactivo." />
+
+  <!-- Tipografías navideñas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Bibliotecas (CDN): anime.js para animaciones y JSZip para descargar el álbum -->
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+
+  <!-- Mapa de importación: permite usar "import * as THREE from 'three'" -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Nieve decorativa de la interfaz (la generamos con JS) -->
+  <div id="nieve" aria-hidden="true"></div>
+
+  <header class="cabecera">
+    <a href="#" class="logo" data-ir="inicio">❄️ NaviViajes</a>
+    <nav class="nav">
+      <button class="nav-enlace" data-ir="inicio">Inicio</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ══════════ PANTALLA 1: INICIO ══════════ -->
+    <section id="pantalla-inicio" class="pantalla activa">
+      <div class="hero">
+        <h1 class="hero-titulo">Viajes imposibles<br />para una Navidad <span class="dorado">inolvidable</span></h1>
+        <p class="hero-sub">
+          Elige tu plan, recorre el mundo con nuestro muñeco 3D,
+          fotografía cada parada y llévate un álbum interactivo de tu aventura.
+        </p>
+      </div>
+
+      <h2 class="seccion-titulo">¿Cómo viajas esta Navidad?</h2>
+      <div class="categorias" id="categorias">
+        <!-- Las tarjetas (parejas / solteros / familias) se generan con JS -->
+      </div>
+    </section>
+
+    <!-- ══════════ PANTALLA 2: PLANES ══════════ -->
+    <section id="pantalla-planes" class="pantalla">
+      <button class="btn-volver" data-ir="inicio">← Volver</button>
+      <h2 class="seccion-titulo" id="titulo-planes">Planes</h2>
+      <div class="planes" id="planes-grid"></div>
+    </section>
+
+    <!-- ══════════ PANTALLA 3: VIAJE (escena 3D) ══════════ -->
+    <section id="pantalla-viaje" class="pantalla">
+      <h2 class="seccion-titulo" id="titulo-viaje">Tu recorrido ✈️</h2>
+      <div class="viaje-layout">
+        <div class="escena-caja"><canvas id="lienzo3d"></canvas></div>
+        <aside class="panel-viaje" id="panel-viaje"></aside>
+      </div>
+    </section>
+
+    <!-- ══════════ PANTALLA 4: ÁLBUM ══════════ -->
+    <section id="pantalla-album" class="pantalla">
+      <h2 class="seccion-titulo">🎄 Tu álbum de viaje</h2>
+      <p id="album-resumen" class="album-resumen"></p>
+      <div class="album-acciones">
+        <button class="btn btn-dorado" id="btn-descargar">⬇️ Descargar álbum</button>
+        <button class="btn btn-rojo" id="btn-compartir">📤 Compartir</button>
+        <button class="btn btn-verde" data-ir="inicio">🏠 Volver al inicio</button>
+      </div>
+      <div id="album-contenido"></div>
+    </section>
+  </main>
+
+  <!-- ══════════ MODAL: cámara (foto / video) ══════════ -->
+  <div class="modal oculto" id="modal-captura">
+    <div class="modal-caja">
+      <video id="camara-video" autoplay playsinline muted></video>
+      <p class="captura-estado" id="captura-estado">Pidiendo permiso de cámara…</p>
+      <div class="modal-botones">
+        <button class="btn btn-rojo" id="btn-capturar-accion">📸 Tomar foto</button>
+        <button class="btn btn-verde" id="btn-capturar-cerrar">✅ Terminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL: visor de fotos/videos ══════════ -->
+  <div class="modal oculto" id="lightbox">
+    <div class="lightbox-caja">
+      <button class="lightbox-cerrar" id="lightbox-cerrar">✖</button>
+      <div id="lightbox-contenido"></div>
+    </div>
+  </div>
+
+  <!-- Avisos flotantes -->
+  <div id="toast"></div>
+
+  <footer class="pie">
+    <p>❄️ NaviViajes — prototipo educativo hecho con HTML, CSS, JavaScript, Three.js y anime.js.</p>
+  </footer>
+
+  <!-- Arranque de la aplicación (módulos ES) -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
