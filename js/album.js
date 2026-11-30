@@ -41,7 +41,8 @@ export function renderizarAlbum(estado, contenedor, alAbrirMedia) {
       const item = document.createElement('div');
       item.className = 'album-item';
       if (media.tipo === 'foto') {
-        item.innerHTML = '<img src="' + media.url + '" alt="Foto en ' + parada.nombre + '">';
+        item.innerHTML =
+          '<img src="' + media.url + '" loading="lazy" alt="Foto en ' + parada.nombre + '">';
       } else {
         item.innerHTML =
           '<video src="' + media.url + '" muted playsinline preload="metadata"></video>';
@@ -109,9 +110,9 @@ function plantillaAlbum(estado) {
       const contenido = medias
         .map((m) => {
           if (m.tipo === 'foto') {
-            return '<img src="' + m.rutaArchivo + '" alt="' + parada.nombre + '">';
+            return '<img src="' + m.rutaArchivo + '" loading="lazy" alt="' + parada.nombre + '">';
           }
-          return '<video controls src="' + m.rutaArchivo + '"></video>';
+          return '<video controls preload="metadata" src="' + m.rutaArchivo + '"></video>';
         })
         .join('\n      ');
 
