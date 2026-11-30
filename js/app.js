@@ -205,8 +205,8 @@ function renderPanelParada() {
     mini.className = 'miniatura';
     mini.innerHTML =
       media.tipo === 'foto'
-        ? '<img src="' + media.url + '">'
-        : '<video src="' + media.url + '" muted playsinline></video><span class="miniatura-tipo">🎬</span>';
+        ? '<img src="' + media.url + '" loading="lazy" alt="Recuerdo en ' + parada.nombre + '">'
+        : '<video src="' + media.url + '" muted playsinline preload="metadata"></video><span class="miniatura-tipo">🎬</span>';
     mini.addEventListener('click', () => abrirLightbox(media));
     minis.appendChild(mini);
   });
@@ -390,7 +390,7 @@ function abrirLightbox(media) {
   const caja = $('#lightbox-contenido');
   caja.innerHTML =
     media.tipo === 'foto'
-      ? '<img src="' + media.url + '">'
+      ? '<img src="' + media.url + '" loading="lazy" alt="Recuerdo del viaje">'
       : '<video src="' + media.url + '" controls autoplay playsinline></video>';
 
   const lightbox = $('#lightbox');
