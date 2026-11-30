@@ -1,0 +1,474 @@
+/* ═══════════════════════════════════════════════════════════
+   NaviViajes — hoja de estilos
+   Tema: noche de invierno (azul oscuro) + acentos navideños
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variables de diseño ────────────────────────────────── */
+:root {
+  --fondo: #071426;
+  --fondo-2: #0b2239;
+  --panel: rgba(255, 255, 255, 0.07);
+  --borde: rgba(255, 255, 255, 0.14);
+  --texto: #eef4ff;
+  --texto-suave: #9fb4d0;
+  --rojo: #e63946;
+  --verde: #1b7f4d;
+  --dorado: #ffd166;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --radio: 16px;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--texto);
+  background:
+    radial-gradient(1200px 600px at 70% -10%, #16324f, var(--fondo));
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Nieve decorativa (elementos .copo creados con JS) ───── */
+.copo {
+  position: fixed;
+  top: -2vh;
+  background: #fff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: caer linear infinite;
+}
+
+@keyframes caer {
+  to { transform: translateY(106vh); }
+}
+
+/* ── Cabecera ──────────────────────────────────────────── */
+.cabecera {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  background: rgba(7, 20, 38, 0.7);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borde);
+  z-index: 20;
+}
+
+.logo {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.7rem;
+  color: var(--dorado);
+  text-decoration: none;
+}
+
+.nav-enlace {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-enlace:hover { color: var(--dorado); }
+
+/* ── Distribución de pantallas (SPA) ────────────────────── */
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 110px 22px 40px;
+}
+
+.pantalla { display: none; }
+.pantalla.activa { display: block; }
+
+/* ── Hero (pantalla de inicio) ───────────────────────────── */
+.hero { text-align: center; padding: 20px 0 40px; }
+
+.hero-titulo {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.dorado { color: var(--dorado); }
+
+.hero-sub {
+  color: var(--texto-suave);
+  max-width: 640px;
+  margin: 18px auto 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* ── Títulos de sección ─────────────────────────────────── */
+.seccion-titulo {
+  font-family: 'Mountains of Christmas', cursive;
+  text-align: center;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin: 26px 0;
+  color: #fff;
+}
+
+/* ── Tarjetas de categoría (inicio) ─────────────────────── */
+.categorias {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.categoria {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 30px 24px;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.categoria:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra);
+  border-color: var(--dorado);
+}
+
+.categoria-emoji { font-size: 3rem; display: block; margin-bottom: 12px; }
+.categoria-nombre { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
+.categoria-desc { color: var(--texto-suave); font-size: 0.92rem; line-height: 1.5; }
+
+/* ── Pantalla de planes ──────────────────────────────────── */
+.btn-volver {
+  background: none;
+  border: none;
+  color: var(--dorado);
+  font: inherit;
+  cursor: pointer;
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.planes {
+  display: grid;
+  gap: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.plan {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan-emoji { font-size: 2.2rem; }
+.plan-nombre { font-size: 1.3rem; color: #fff; }
+.plan-desc { color: var(--texto-suave); font-size: 0.93rem; line-height: 1.55; flex: 1; }
+
+.plan-meta {
+  display: flex;
+  gap: 14px;
+  color: var(--dorado);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.plan-precio { font-size: 1.5rem; font-weight: 700; color: #fff; }
+
+/* ── Botones ────────────────────────────────────────────── */
+.btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: transform 0.2s;
+}
+.btn:hover { transform: scale(1.05); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-verde  { background: var(--verde);  color: #fff; }
+.btn-rojo   { background: var(--rojo);   color: #fff; }
+.btn-dorado { background: var(--dorado); color: #14210f; }
+
+/* ── Pantalla del viaje: escena 3D + panel lateral ──────── */
+.viaje-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.escena-caja {
+  position: relative;
+  height: 62vh;
+  min-height: 420px;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  background: #0a1a2f;
+}
+
+#lienzo3d { width: 100%; height: 100%; display: block; }
+
+.panel-viaje {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.parada-paso {
+  color: var(--dorado);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.parada-nombre {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.7rem;
+  color: #fff;
+}
+
+.parada-desc { color: var(--texto-suave); font-size: 0.92rem; line-height: 1.55; }
+
+.panel-bloque { border-top: 1px dashed var(--borde); padding-top: 12px; }
+
+.panel-etiqueta {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texto-suave);
+  margin-bottom: 8px;
+}
+
+.panel-botones { display: flex; flex-wrap: wrap; gap: 10px; }
+.panel-botones .btn { flex: 1; min-width: 120px; }
+
+/* ── Estrellas ⭐ ────────────────────────────────────────── */
+.estrellas { display: inline-flex; gap: 4px; font-size: 1.35rem; }
+
+.estrella { color: rgba(255, 255, 255, 0.25); }
+
+.estrella.activa { color: var(--dorado); }
+
+.estrellas-voto {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  margin-left: 8px;
+}
+
+/* Widget interactivo (para calificar) */
+.widget-estrellas { display: flex; align-items: center; gap: 4px; }
+
+.widget-estrellas .estrella {
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.widget-estrellas .estrella:hover { transform: scale(1.3); }
+
+/* ── Miniaturas de recuerdos (panel del viaje) ───────────── */
+.miniaturas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.miniatura {
+  width: 84px;
+  height: 64px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  cursor: pointer;
+  position: relative;
+  background: #000;
+}
+
+.miniatura img,
+.miniatura video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.miniatura-tipo {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 0.7rem;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+.vacio { color: var(--texto-suave); font-size: 0.9rem; font-style: italic; }
+
+/* ── Pantalla del álbum ─────────────────────────────────── */
+.album-resumen { text-align: center; color: var(--texto-suave); margin: -8px 0 18px; }
+
+.album-acciones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.album-parada { margin-bottom: 34px; }
+
+.album-parada-nombre {
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.album-malla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.album-item {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  cursor: pointer;
+  background: #000;
+}
+
+.album-item img,
+.album-item video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* ── Modales ────────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 8, 18, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 18px;
+}
+
+.modal.oculto { display: none; }
+
+.modal-caja {
+  background: #0e2540;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 18px;
+  max-width: 560px;
+  width: 100%;
+  box-shadow: var(--sombra);
+}
+
+#camara-video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.captura-estado {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.92rem;
+  margin: 12px 0;
+}
+
+.modal-botones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Visor (lightbox) */
+.lightbox-caja { position: relative; max-width: 760px; width: 100%; }
+
+.lightbox-cerrar {
+  position: absolute;
+  top: -14px;
+  right: -6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--rojo);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 2;
+}
+
+#lightbox-contenido img,
+#lightbox-contenido video {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  max-height: 76vh;
+}
+
+/* ── Avisos flotantes (toast) ────────────────────────────── */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  background: #0e2540;
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  z-index: 60;
+  pointer-events: none;
+  font-weight: 600;
+}
+
+/* ── Pie de página ──────────────────────────────────────── */
+.pie {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  padding: 30px 20px;
+  border-top: 1px solid var(--borde);
+  margin-top: 40px;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .viaje-layout { grid-template-columns: 1fr; }
+  .escena-caja { height: 46vh; min-height: 300px; }
+  main { padding-top: 96px; }
+  .cabecera { padding: 12px 18px; }
+}
